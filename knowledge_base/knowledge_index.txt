@@ -1,0 +1,6 @@
+KERALA FARMERS ASSISTANT - LOCAL AGRICULTURAL KNOWLEDGE INDEX
+Updated: 2026-12-13T17:05:51.073938+00:00
+Total Registered Documents: 0
+========================================================================
+
+No uploaded agricultural documents registered yet. Add PDF, TXT, DOCX, CSV, or XLSX files under knowledge_base/documents/<category>/ and run /api/admin/documents/sync.

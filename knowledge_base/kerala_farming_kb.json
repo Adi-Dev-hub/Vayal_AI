@@ -1,0 +1,114 @@
+[
+  {
+    "id": "kerala_seasons",
+    "title": "കേരളത്തിലെ കൃഷി സീസണുകൾ (Kerala Monsoon & Seasons)",
+    "category": "seasons",
+    "keywords": [
+      "മഴക്കാലം", "ഇടവപ്പാതി", "തുലാവർഷം", "വേനൽ", "കാർഷിക കലണ്ടർ", "വിള സമയം",
+      "വെള്ളക്കെട്ട്", "നീർവാർച്ച", "monsoon", "edavappathi", "thulavarsham",
+      "summer", "season", "rain", "drainage", "watering", "irrigation", "weather"
+    ],
+    "content": "Kerala has three main farming periods: Edavappathi (South-West monsoon, June-August) for planting tree crops, spices, and Virippu paddy; Thulavarsham (North-East monsoon, October-November) ideal for vegetables, pulses, and second-season Mundakan paddy; and Summer (January-May) requiring mulching (പുതയിടൽ) and drip/basin irrigation. During heavy rains, clear drainage channels (നീർവാർച്ചാ ചാലുകൾ) immediately to prevent root and collar rot."
+  },
+  {
+    "id": "soil_liming_organic",
+    "title": "മണ്ണ് പരിശോധനയും കുമ്മായ പ്രയോഗവും (Soil Care & Liming)",
+    "category": "soil",
+    "keywords": [
+      "മണ്ണ്", "മണ്ണു", "കുമ്മായം", "ഡോളമൈറ്റ്", "പുളിപ്പ്", "ജൈവവളം", "ചാണകം",
+      "കമ്പോസ്റ്റ്", "വേപ്പിൻ പിണ്ണാക്ക്", "ജീവാമൃതം", "പഞ്ചഗവ്യം", "വളം",
+      "soil", "acidic", "lime", "dolomite", "ph", "fertilizer", "organic",
+      "manure", "compost", "neem cake", "jeevamrutham", "valam"
+    ],
+    "content": "Most Kerala laterite and alluvial soils are acidic (low pH). Get soil tested at the local Krishi Bhavan (കൃഷി ഭവൻ) before planting. Apply agricultural lime (കുമ്മായം) or dolomite about 2 weeks before applying chemical fertilizers or biofertilizers—never mix lime directly with urea or ammonium fertilizers. Enrich soil with well-rotted cow dung (ചാണകം), compost, neem cake (വേപ്പിൻ പിണ്ണാക്ക്), and green leaf manure (പച്ചില വളം) to boost root health and beneficial microbes."
+  },
+  {
+    "id": "paddy_nelkrishi",
+    "title": "നെൽകൃഷി പരിചരണം (Paddy Cultivation in Kerala)",
+    "category": "crops",
+    "keywords": [
+      "നെല്ല്", "നെൽ", "നെൽകൃഷി", "വിരിപ്പ്", "മുണ്ടകൻ", "പുഞ്ച", "കുട്ടനാട്",
+      "പൊക്കാളി", "തണ്ടുതുരപ്പൻ", "മുഞ്ഞ", "കുലവാട്ടം", "ഉമ", "ജ്യോതി",
+      "paddy", "rice", "nelkrishi", "virippu", "mundakan", "puncha",
+      "kuttanad", "pokkali", "stem borer", "bph", "blast"
+    ],
+    "content": "Kerala paddy is grown in Virippu (Apr-May to Sep-Oct), Mundakan (Sep-Oct to Dec-Jan), and Puncha (Dec-Jan to Mar-Apr), using popular KAU varieties like Uma, Jyothi, and Matta Triveni. Treat seeds with Pseudomonas fluorescens before sowing to guard against blast and sheath blight. Keep bunds clean, maintain shallow water depth during tillering, and monitor for stem borer (തണ്ടുതുരപ്പൻ) and brown plant hopper (മുഞ്ഞ); consult Krishi Bhavan before any chemical spray."
+  },
+  {
+    "id": "coconut_thengu",
+    "title": "തെങ്ങ് കൃഷിയും രോഗനിയന്ത്രണവും (Coconut Care & Pests)",
+    "category": "crops",
+    "keywords": [
+      "തെങ്ങ്", "തെങ്ങി", "തേങ്ങ", "കൂമ്പുചീയൽ", "കൊമ്പൻചെല്ല്", "ചെമ്പൻചെല്ല്",
+      "മണ്ഡരി", "തടം", "ഉപ്പ്", "മച്ചിങ്ങ", "coconut", "thengu", "bud rot",
+      "rhinoceros beetle", "red palm weevil", "eriophyid mite", "button shedding"
+    ],
+    "content": "Open coconut basins (തടം തുറക്കൽ) at the onset of SW monsoon and apply organic manure (25-50 kg cow dung/green leaves) plus split NPK fertilizer doses in May-June and September-October, adding lime if soil is acidic. For bud rot (കൂമ്പുചീയൽ), clean infected crown tissue and seek Krishi Bhavan advice on safe copper fungicide application. Control rhinoceros beetle (കൊമ്പൻചെല്ല്) by hooking out beetles, keeping compost pits treated, and placing naphthalene balls or neem cake-sand mixture in innermost leaf axils."
+  },
+  {
+    "id": "banana_vazha",
+    "title": "വാഴ കൃഷിയും രോഗ-കീട നിയന്ത്രണവും (Banana Cultivation)",
+    "category": "crops",
+    "keywords": [
+      "വാഴ", "നേന്ത്രൻ", "പാളയംകോടൻ", "പൂവൻ", "കന്ന്", "ഇലപ്പുള്ളി", "മഞ്ഞപ്പ്",
+      "പിണ്ടിപ്പുഴു", "മാണം", "കുല", "banana", "vazha", "nendran",
+      "sigatoka", "leaf spot", "yellowing", "weevil", "sucker", "propping"
+    ],
+    "content": "For Nendran and other Kerala banana varieties, select healthy disease-free suckers (കന്ന്), pare roots, and dip in Pseudomonas or ash slurry before planting. Improve drainage during rains. Yellowing and brown/black streaks on leaves indicate Sigatoka leaf spot (ഇലപ്പുള്ളി രോഗം): remove severely affected lower leaves, avoid overcrowding, and consult Krishi Bhavan for recommended fungicide rotation. For pseudostem weevil (പിണ്ടിപ്പുഴു), keep the field free of dry leaf sheaths and use pseudostem traps. Prop bearing plants with bamboo/casuarina poles before monsoon winds."
+  },
+  {
+    "id": "pepper_kurumulaku",
+    "title": "കുരുമുളക് കൃഷിയും ദ്രുതവാട്ടവും (Black Pepper & Quick Wilt)",
+    "category": "crops",
+    "keywords": [
+      "കുരുമുളക്", "കുരുമുളകി", "ദ്രുതവാട്ടം", "പന്നിയൂർ", "കരിമുണ്ട", "താങ്ങുമരം",
+      "ട്രൈക്കോഡെർമ", "ബോർഡോ", "വള്ളി", "pepper", "kurumulaku",
+      "quick wilt", "foot rot", "phytophthora", "trichoderma", "bordeaux", "vine"
+    ],
+    "content": "Quick wilt (ദ്രുതവാട്ടം / Phytophthora foot rot) is the most serious monsoon threat to black pepper in Kerala. Before heavy rains begin in May, regulate shade on support trees (താങ്ങുമരം), clear waterlogging around vines, avoid wounding roots while weeding, and apply Trichoderma-enriched neem cake + compost at the base. Preventive copper/Bordeaux treatment (ബോർഡോ മിശ്രിതം) before monsoon and again in August-September helps protect vines; verify exact dilution with your Krishi Bhavan."
+  },
+  {
+    "id": "vegetables_kitchen",
+    "title": "പച്ചക്കറി കൃഷിയും ജൈവ കീടനിയന്ത്രണവും (Vegetables & Bio-Pest Control)",
+    "category": "crops",
+    "keywords": [
+      "പച്ചക്കറി", "വെണ്ട", "പാവൽ", "പടവലം", "പയർ", "വഴുതന", "മുളക്",
+      "തക്കാളി", "ചീര", "ഗ്രോബാഗ്", "വേപ്പെണ്ണ", "വെളുത്തുള്ളി", "കായീച്ച",
+      "വെള്ളീച്ച", "vegetable", "grow bag", "okra", "bitter gourd", "cowpea",
+      "neem oil", "fruit fly", "whitefly", "aphids", "pest"
+    ],
+    "content": "For Kerala vegetables (വെണ്ട, പാവൽ, പടവലം, പയർ, ചീര, വഴുതന), use a well-drained potting mix (topsoil + cocopeat/sand + dried cow dung + Trichoderma/Pseudomonas) in grow bags or raised beds. For sucking pests like whiteflies and aphids, spray neem oil-garlic-soap emulsion (വേപ്പെണ്ണ-വെളുത്തുള്ളി മിശ്രിതം) in the late afternoon. For fruit flies (കായീച്ച) in gourds, use pheromone traps (ഫെറമോൺ കെണി) or wrap tender fruits with paper covers."
+  },
+  {
+    "id": "spices_ginger_turmeric_cardamom",
+    "title": "ഇഞ്ചി, മഞ്ഞൾ, ഏലം കൃഷി (Ginger, Turmeric & Cardamom)",
+    "category": "crops",
+    "keywords": [
+      "ഇഞ്ചി", "മഞ്ഞൾ", "ഏലം", "ഏലക്ക", "മൂടുചീയൽ", "തടം", "പുതയിടൽ",
+      "ginger", "turmeric", "cardamom", "rhizome rot", "soft rot", "mulching"
+    ],
+    "content": "Plant ginger (ഇഞ്ചി) and turmeric (മഞ്ഞൾ) on raised beds with deep drainage trenches before monsoon to prevent soft rot / rhizome rot (മൂടുചീയൽ). Mulch heavily with green leaves (2-3 times) to conserve moisture and suppress weeds. For cardamom (ഏലം) in high ranges (Idukki/Wayanad), maintain filtered shade (50-60%), clear trash around clumps before rains, and ensure moisture conservation during summer."
+  },
+  {
+    "id": "rubber_tapping",
+    "title": "റബ്ബർ കൃഷിയും ടാപ്പിംഗ് ശ്രദ്ധയും (Rubber Cultivation & Tapping)",
+    "category": "crops",
+    "keywords": [
+      "റബ്ബർ", "ടാപ്പിംഗ്", "പാല്", "മഴമറ", "ഇലപൊഴിച്ചിൽ", "പട്ട",
+      "rubber", "tapping", "rain guard", "leaf fall", "bark", "latex"
+    ],
+    "content": "Before Edavappathi monsoon, install rain guards (മഴമറ) on tapped rubber trees so rain does not wash away latex or cause bark rot. Watch for abnormal leaf fall (അകാല ഇലപൊഴിച്ചിൽ) during June-July. Avoid over-deep tapping that injures the cambium, and give tapping rest during severe summer wintering/leaf shedding when latex yield drops and bark is stressed."
+  },
+  {
+    "id": "krishi_bhavan_schemes",
+    "title": "കൃഷി ഭവൻ സേവനങ്ങളും കർഷക സഹായങ്ങളും (Krishi Bhavan & Farmer Support)",
+    "category": "support",
+    "keywords": [
+      "കൃഷിഭവൻ", "കൃഷി ഭവൻ", "സബ്സിഡി", "ഇൻഷുറൻസ്", "വിള ഇൻഷുറൻസ്", "വായ്പ",
+      "ഹെൽപ്പ് ലൈൻ", "നഷ്ടപരിഹാരം", "രജിസ്ട്രേഷൻ", "എഐഎംഎസ്",
+      "krishi bhavan", "subsidy", "insurance", "pm-kisan", "aims",
+      "kisan", "helpline", "kau", "loan", "compensation"
+    ],
+    "content": "Kerala's nearest government support hub is the local Panchayat Krishi Bhavan (കൃഷി ഭവൻ). Farmers can access soil testing, subsidized seeds/planting material, bio-inputs (Trichoderma/Pseudomonas), Kerala Crop Insurance (സംസ്ഥാന വിള ഇൻഷുറൻസ്), AIMS portal registration for subsidies and natural calamity compensation, and PM-KISAN support. For urgent pest or disease advice, take a clear photo or plant sample to the Krishi Bhavan Agricultural Officer or KAU Krishi Vigyan Kendra (KVK)."
+  }
+]

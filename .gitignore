@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+*.wav
+*.mp3
+*.pyc
+*.db
+*.sqlite
+gemini_flash.txt
+knowledge_base/.cache/

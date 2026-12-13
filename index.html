@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vayal AI | വയൽ AI — Your Intelligent Farming Companion</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Malayalam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-malayalam {
+      font-family: 'Manjari', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.75;
+      }
+
+      50% {
+        transform: scale(1.16);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(0.95);
+        opacity: 0.75;
+      }
+    }
+
+    .recording-pulse {
+      animation: pulse-ring 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes speaking-wave {
+      0%, 100% {
+        opacity: 0.5;
+        transform: scaleY(0.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.2);
+      }
+    }
+
+    .speaking-bar {
+      animation: speaking-wave 0.9s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800 bg-slate-900/85 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-bold text-xl shrink-0">
+          മ
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">
+            Vayal AI
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold text-emerald-400 font-malayalam">
+            വയൽ AI
+          </p>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Your Intelligent Farming Companion
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openProfileModal()" id="headerProfileBtn"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          <span>👤</span>
+          <span id="headerProfileLabel">Farmer Profile</span>
+        </button>
+        <button onclick="openDocsModal()" id="headerDocsBtn"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+          <span>📚</span>
+          <span id="headerDocsLabel">Docs</span>
+        </button>
+        <div id="apiStatusBadge"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="statusDot"></span>
+          <span id="statusText">Checking API...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Conversational Workspace -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 w-full flex flex-col gap-4">
+
+    <!-- Alert Banner for Missing API Key -->
+    <div id="missingKeyAlert"
+      class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm">
+      <strong>Notice:</strong> <span id="missingKeyDetails">Required API keys or model settings are missing in
+        <code>.env</code>.</span>
+    </div>
+
+    <!-- Main Conversation Card -->
+    <section id="voiceAssistantWorkspace"
+      class="flex-1 flex flex-col bg-slate-900/70 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden min-h-[72vh]">
+
+      <!-- A. Conversation Header -->
+      <div
+        class="px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-lg">
+            🌾
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-white">Vayal AI <span class="font-malayalam font-semibold text-emerald-400">(വയൽ AI)</span></h2>
+              <span id="conversationStateBadge"
+                class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                Ready
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400">Your Intelligent Farming Companion &bull; മലയാളം, English &amp; Manglish</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleAutoPlay()" id="autoPlayToggleBtn"
+            title="Toggle automatic voice replies"
+            class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition flex items-center gap-1.5">
+            <span id="autoPlayIcon">🔊</span>
+            <span id="autoPlayLabel">Auto-Voice</span>
+          </button>
+
+          <select id="loopFormat" title="Answer Format"
+            class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 max-w-[170px] sm:max-w-none">
+            <option value="action_steps" selected>Format: Step-by-Step Advice</option>
+            <option value="quick_voice">Format: Quick Voice Brief</option>
+            <option value="problem_solution">Format: Problem -> Remedy</option>
+            <option value="crop_calendar">Format: Season &amp; Fertilizer</option>
+          </select>
+
+          <select id="loopSpeaker" title="Assistant Voice"
+            class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+            <option value="kavya" selected>Kavya</option>
+            <option value="vidya">Vidya</option>
+            <option value="arya">Arya</option>
+            <option value="karun">Karun</option>
+            <option value="aditya">Aditya</option>
+          </select>
+
+          <button type="button" onclick="openHistoryModal()" id="btnHistory"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-300 hover:text-white transition">
+            History
+          </button>
+
+          <button type="button" onclick="resetVoiceSession()"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 hover:text-white transition">
+            + New Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- B. Chat Conversation Area -->
+      <div id="chatScrollArea" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+
+        <!-- Empty Welcome & Supporting Farmer Prompts (hidden once conversation starts) -->
+        <div id="welcomeSection" class="max-w-2xl mx-auto text-center py-4 sm:py-8 space-y-5">
+          <div
+            class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-3xl">
+            🌱
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-base sm:text-lg font-bold text-white font-malayalam">
+              വയൽ AI-ലേക്ക് സ്വാഗതം! കൃഷിയുമായി ബന്ധപ്പെട്ട സംശയങ്ങൾ ചോദിക്കൂ.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Vayal AI is your intelligent farming companion. Tap the microphone below to speak in Malayalam, English, or Manglish — or type your question.
+            </p>
+          </div>
+
+          <div id="farmerPromptSection"
+            class="bg-slate-950/60 border border-slate-800/90 rounded-2xl p-4 text-left space-y-2.5">
+            <p class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+              <span>🌾</span>
+              <span>Suggested Farming Questions (കർഷക സഹായ ചോദ്യങ്ങൾ)</span>
+            </p>
+            <div id="farmerPromptChips" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Chat Messages Timeline -->
+        <div id="loopChatTimeline" class="space-y-4"></div>
+      </div>
+
+      <!-- Global Speaking Indicator + Inline Error Banner -->
+      <div class="px-4 sm:px-6 space-y-2">
+        <div id="speakingStatusBar"
+          class="hidden flex items-center justify-between gap-3 text-xs bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 rounded-xl px-3.5 py-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-0.5 h-3">
+              <span class="w-1 h-2.5 bg-emerald-400 rounded-full speaking-bar"></span>
+              <span class="w-1 h-3 bg-emerald-400 rounded-full speaking-bar" style="animation-delay:0.15s"></span>
+              <span class="w-1 h-2 bg-emerald-400 rounded-full speaking-bar" style="animation-delay:0.3s"></span>
+            </span>
+            <span id="speakingStatusLabel">Speaking response...</span>
+          </div>
+          <button type="button" onclick="stopActiveAudio()"
+            class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 font-medium">
+            ⏹️ Stop Audio
+          </button>
+        </div>
+
+        <div id="loopErrorBanner"
+          class="hidden text-left text-xs text-red-200 bg-red-500/10 border border-red-500/30 rounded-xl p-3 flex items-start justify-between gap-3">
+          <span id="loopErrorText"></span>
+          <button type="button" onclick="hideLoopError()" class="text-red-300 hover:text-white shrink-0">✕</button>
+        </div>
+      </div>
+
+      <!-- C. Voice-First Input Dock (Prominent Mic + Text Fallback) -->
+      <div class="border-t border-slate-800 bg-slate-900/95 p-4 sm:p-5 space-y-3">
+
+        <!-- Live Voice State Feedback Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="voiceStateDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="loopStatusText" class="font-medium text-slate-200 truncate">
+              Tap the microphone to ask something
+            </span>
+            <span id="loopStatusSubtext" class="hidden sm:inline text-slate-400 font-malayalam truncate">
+              (മൈക്കിൽ ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ)
+            </span>
+          </div>
+          <span id="loopTimer" class="text-xs text-slate-400 font-mono shrink-0">00:00</span>
+        </div>
+
+        <!-- Mic + Text Input Row -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <!-- Prominent Push-to-Talk Microphone Button -->
+          <div class="relative flex items-center justify-center shrink-0">
+            <div id="loopPulseRing" class="hidden absolute inset-0 rounded-full bg-red-500 recording-pulse"></div>
+            <button id="loopRecordBtn" type="button" onclick="toggleVoiceLoop()"
+              aria-label="Tap to speak in Malayalam or English"
+              class="relative w-16 h-16 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border-2 border-emerald-400/50 flex items-center justify-center text-2xl text-white shadow-lg shadow-emerald-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <span id="loopIcon">🎙️</span>
+            </button>
+          </div>
+
+          <!-- Text Conversation Input Alternative -->
+          <form onsubmit="sendTextChatMessage(event)" class="w-full flex-1 flex items-center gap-2">
+            <input id="loopTextInput" type="text"
+              placeholder="Or type in Malayalam, English, or Manglish..."
+              class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-malayalam">
+            <button id="loopSendTextBtn" type="submit"
+              class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-emerald-500 border border-slate-700 hover:border-emerald-500 text-slate-100 hover:text-white text-xs sm:text-sm font-semibold transition disabled:opacity-50 shrink-0">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- CONVERSATION HISTORY MODAL                 -->
+  <!-- ========================================== -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Recent Conversations</h2>
+          <p class="text-xs text-slate-400">Resume a previous conversation or start fresh.</p>
+        </div>
+        <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+      <div id="historyList" class="p-4 space-y-2 max-h-96 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FARMER PROFILE MODAL                       -->
+  <!-- ========================================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span>👤</span> Farmer &amp; Farm Profile (കർഷക പ്രൊഫൈൽ)
+          </h2>
+          <p class="text-xs text-slate-400">Saved persistently in SQLite to personalize Kerala farming recommendations.</p>
+        </div>
+        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Profile Selector Bar -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <select id="profileSelect" onchange="selectFarmerProfile(this.value)"
+            class="flex-1 min-w-[200px] bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+            <option value="">-- No Active Profile (General Mode) --</option>
+          </select>
+          <button type="button" onclick="startNewFarmerForm()"
+            class="px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+            + New Profile
+          </button>
+          <button type="button" onclick="deleteCurrentFarmer()" id="btnDeleteProfile"
+            class="hidden px-3 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-xs font-semibold">
+            Delete
+          </button>
+        </div>
+
+        <div id="profileFeedback" class="hidden text-xs rounded-xl px-3 py-2 border"></div>
+
+        <!-- Section A: Farmer Information -->
+        <form onsubmit="saveFarmerInfo(event)" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">A. Farmer Information</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="fName" type="text" required placeholder="Farmer Name *"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="fDistrict" type="text" placeholder="District (e.g., Thrissur, Wayanad)"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="fPanchayat" type="text" placeholder="Panchayat"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="fVillage" type="text" placeholder="Village"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="fContact" type="text" placeholder="Contact Number (optional)"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <select id="fLanguage" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <option value="ml">Preferred Language: Malayalam</option>
+              <option value="en">Preferred Language: English</option>
+              <option value="mixed">Preferred Language: Mixed (Manglish)</option>
+            </select>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit"
+              class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold">
+              Save Farmer Profile
+            </button>
+          </div>
+        </form>
+
+        <!-- Section B & C: Farms and Crops -->
+        <div id="farmsSection" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">B. Farms &amp; C. Crops</h3>
+            <button type="button" onclick="toggleAddFarmForm()"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium">
+              + Add Farm
+            </button>
+          </div>
+
+          <form id="farmForm" onsubmit="saveFarm(event)"
+            class="hidden bg-slate-950 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+            <input type="hidden" id="editFarmId" value="">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="farmName" type="text" placeholder="Farm Name (optional)"
+                class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <input id="farmArea" type="number" step="0.01" min="0" placeholder="Total Land Area"
+                class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <select id="farmUnit" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+                <option value="acre">acre</option>
+                <option value="hectare">hectare</option>
+                <option value="cent">cent</option>
+              </select>
+              <input id="farmSoil" type="text" placeholder="Soil Type (e.g., Laterite, Alluvial)"
+                class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <input id="farmPh" type="number" step="0.1" min="0" max="14" placeholder="Soil pH (optional)"
+                class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <select id="farmMethod" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+                <option value="organic">Method: Organic</option>
+                <option value="conventional">Method: Conventional</option>
+                <option value="mixed" selected>Method: Mixed</option>
+              </select>
+              <input id="farmIrrigation" type="text" placeholder="Irrigation Availability (e.g., Drip, Rainfed)"
+                class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <input id="farmWater" type="text" placeholder="Water Source (e.g., Open Well, Canal)"
+                class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white sm:col-span-2">
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="cancelFarmForm()"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancel</button>
+              <button type="submit"
+                class="px-4 py-1.5 rounded-lg bg-emerald-500 text-xs font-semibold text-white">Save Farm</button>
+            </div>
+          </form>
+
+          <div id="farmsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- AGRICULTURAL DOCUMENTS MODAL               -->
+  <!-- ========================================== -->
+  <div id="docsModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span>📚</span> Agricultural Document Repository
+          </h2>
+          <p class="text-xs text-slate-400">Local verified documents indexed in
+            <code>knowledge_base/knowledge_index.json</code>.</p>
+        </div>
+        <button onclick="closeDocsModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div id="docsFeedback" class="hidden text-xs rounded-xl px-3 py-2 border"></div>
+
+        <!-- Upload Form (Admin) -->
+        <form onsubmit="uploadAdminDocument(event)"
+          class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Add Agricultural Document</h3>
+            <button type="button" onclick="syncRepositoryDocs()"
+              class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-200">
+              🔄 Sync Folder Index
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="docFile" type="file" required accept=".pdf,.txt,.docx,.csv,.xlsx"
+              class="text-xs text-slate-300 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2">
+            <select id="docCategory"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+              <option value="crops">Category: crops</option>
+              <option value="disease_management">Category: disease_management</option>
+              <option value="pest_management">Category: pest_management</option>
+              <option value="soil">Category: soil</option>
+              <option value="fertilizers">Category: fertilizers</option>
+              <option value="irrigation">Category: irrigation</option>
+              <option value="organic_farming">Category: organic_farming</option>
+              <option value="government_schemes">Category: government_schemes</option>
+              <option value="crop_calendars">Category: crop_calendars</option>
+              <option value="general_agriculture">Category: general_agriculture</option>
+            </select>
+            <input id="docTitle" type="text" placeholder="Title (optional)"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="docSource" type="text" placeholder="Source Organization (e.g., KAU)"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="docCrops" type="text" placeholder="Crops (comma-separated, e.g., banana, coconut)"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+            <input id="docTopics" type="text" placeholder="Topics (comma-separated, e.g., leaf spot, yellowing)"
+              class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
+          </div>
+          <div class="flex justify-end">
+            <button type="submit"
+              class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold">
+              Upload &amp; Index Document
+            </button>
+          </div>
+        </form>
+
+        <div>
+          <h4 class="text-xs font-semibold text-slate-300 mb-2">Registered Documents (<span
+              id="docsCountLabel">0</span>)</h4>
+          <div id="docsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-900 bg-slate-950 py-3 text-center text-[11px] text-slate-500">
+    Vayal AI (വയൽ AI) &bull; Your Intelligent Farming Companion &bull; Sarvam Speech &amp; Gemini AI
+  </footer>
+
+  <!-- Core Conversational Application Script -->
+  <script>
+    // Conversation & Voice State
+    let loopMediaRecorder = null;
+    let loopAudioChunks = [];
+    let loopInterval = null;
+    let loopSeconds = 0;
+    let processingStageTimers = [];
+    let isLoopProcessing = false;
+    let autoPlayEnabled = localStorage.getItem('kerala_auto_voice') !== 'false';
+    let voiceSessionId = loadOrCreateSessionId();
+
+    // Audio playback state (single active player to prevent overlapping speech)
+    let activeAudioEl = null;
+    let activeAudioControls = null;
+
+    // Farmer profile state
+    let activeFarmerId = localStorage.getItem('active_farmer_id') || '';
+    let activeFarmerProfile = null;
+    let cachedProfiles = [];
+
+    // Local conversation log cache for quick History access
+    const HISTORY_STORAGE_KEY = 'kerala_farmer_conversations_v1';
+
+    function generateSessionId() {
+      return (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID().replace(/-/g, '')
+        : 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function loadOrCreateSessionId() {
+      const storageKey = 'malayalam_voice_session_id';
+      let id = sessionStorage.getItem(storageKey);
+      if (!id) {
+        id = generateSessionId();
+        sessionStorage.setItem(storageKey, id);
+      }
+      return id;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateAutoPlayUI();
+      setVoiceState('idle');
+
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        const badge = document.getElementById('apiStatusBadge');
+        const dot = document.getElementById('statusDot');
+        const text = document.getElementById('statusText');
+        const services = data.services || {};
+        const sttOk = services.stt ? services.stt.configured : data.api_key_configured;
+        const llmOk = services.llm ? services.llm.configured : true;
+        const ttsOk = services.tts ? services.tts.configured : data.api_key_configured;
+
+        if (sttOk && llmOk && ttsOk) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+          text.innerText = "Voice AI Ready";
+          badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+        } else {
+          const missing = [];
+          if (!sttOk || !ttsOk) missing.push("Speech Service");
+          if (!llmOk) missing.push("AI Assistant");
+          dot.className = "w-2 h-2 rounded-full bg-amber-400";
+          text.innerText = "Config Needed";
+          document.getElementById('missingKeyDetails').innerText =
+            `Missing configuration for: ${missing.join(', ')}. Check your .env file.`;
+          document.getElementById('missingKeyAlert').classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error("Health check error:", err);
+      }
+
+      await loadFarmerPromptsAndFormats();
+      await loadProfiles();
+      await refreshDocsList();
+      restoreCurrentThreadIfAny();
+    });
+
+    // ==========================================
+    // VOICE INTERACTION STATES
+    // ==========================================
+    function clearProcessingTimers() {
+      processingStageTimers.forEach(t => clearTimeout(t));
+      processingStageTimers = [];
+    }
+
+    function setVoiceState(state, customText = '') {
+      const badge = document.getElementById('conversationStateBadge');
+      const dot = document.getElementById('voiceStateDot');
+      const statusText = document.getElementById('loopStatusText');
+      const subtext = document.getElementById('loopStatusSubtext');
+      const micBtn = document.getElementById('loopRecordBtn');
+      const micIcon = document.getElementById('loopIcon');
+      const pulseRing = document.getElementById('loopPulseRing');
+
+      pulseRing.classList.add('hidden');
+      micBtn.className = "relative w-16 h-16 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border-2 border-emerald-400/50 flex items-center justify-center text-2xl text-white shadow-lg shadow-emerald-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed";
+
+      if (state === 'idle') {
+        badge.textContent = "Ready";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+        statusText.textContent = customText || "Tap the microphone to ask something";
+        subtext.textContent = "(മൈക്കിൽ ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ)";
+        micIcon.textContent = "🎙️";
+      } else if (state === 'listening') {
+        badge.textContent = "Listening";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30";
+        dot.className = "w-2 h-2 rounded-full bg-red-400 animate-ping shrink-0";
+        statusText.textContent = "Listening... Speak now";
+        subtext.textContent = "(ഇപ്പോൾ സംസാരിക്കാം — നിർത്താൻ വീണ്ടും ടാപ്പ് ചെയ്യുക)";
+        micIcon.textContent = "⏹️";
+        pulseRing.classList.remove('hidden');
+        micBtn.className = "relative w-16 h-16 sm:w-14 sm:h-14 rounded-full bg-red-600 hover:bg-red-500 border-2 border-red-300 flex items-center justify-center text-2xl text-white shadow-lg shadow-red-500/30 transition-all";
+      } else if (state === 'processing_speech') {
+        badge.textContent = "Processing Speech";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+        statusText.textContent = "Processing speech...";
+        subtext.textContent = "(ശബ്ദം വായിച്ചെടുക്കുന്നു...)";
+        micIcon.textContent = "⏳";
+      } else if (state === 'understanding') {
+        badge.textContent = "Understanding";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+        statusText.textContent = "Understanding your question...";
+        subtext.textContent = "(നിങ്ങളുടെ ചോദ്യം പരിശോധിക്കുന്നു...)";
+        micIcon.textContent = "⏳";
+      } else if (state === 'generating') {
+        badge.textContent = "Generating Advice";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30";
+        dot.className = "w-2 h-2 rounded-full bg-teal-400 animate-pulse shrink-0";
+        statusText.textContent = "Preparing your farming advice...";
+        subtext.textContent = "(മറുപടി തയ്യാറാക്കുന്നു...)";
+        micIcon.textContent = "⏳";
+      } else if (state === 'speaking') {
+        badge.textContent = "Speaking";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0";
+        statusText.textContent = "Speaking...";
+        subtext.textContent = "(മറുപടി കേൾപ്പിക്കുന്നു...)";
+        micIcon.textContent = "🎙️";
+      } else if (state === 'error') {
+        badge.textContent = "Error";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30";
+        dot.className = "w-2 h-2 rounded-full bg-red-400 shrink-0";
+        statusText.textContent = customText || "Something went wrong. Tap the microphone to try again.";
+        subtext.textContent = "";
+        micIcon.textContent = "🎙️";
+      }
+    }
+
+    function setLoopProcessing(active, initialState = 'understanding') {
+      isLoopProcessing = active;
+      document.getElementById('loopRecordBtn').disabled = active;
+      document.getElementById('loopSendTextBtn').disabled = active;
+      clearProcessingTimers();
+      if (active) {
+        setVoiceState(initialState);
+        if (initialState === 'processing_speech') {
+          processingStageTimers.push(setTimeout(() => isLoopProcessing && setVoiceState('understanding'), 900));
+          processingStageTimers.push(setTimeout(() => isLoopProcessing && setVoiceState('generating'), 2100));
+        } else if (initialState === 'understanding') {
+          processingStageTimers.push(setTimeout(() => isLoopProcessing && setVoiceState('generating'), 900));
+        }
+      }
+    }
+
+    // ==========================================
+    // AUDIO PLAYBACK & AUTO-VOICE CONTROLS
+    // ==========================================
+    function toggleAutoPlay() {
+      autoPlayEnabled = !autoPlayEnabled;
+      localStorage.setItem('kerala_auto_voice', String(autoPlayEnabled));
+      updateAutoPlayUI();
+      if (!autoPlayEnabled) {
+        stopActiveAudio();
+      }
+    }
+
+    function updateAutoPlayUI() {
+      const btn = document.getElementById('autoPlayToggleBtn');
+      const icon = document.getElementById('autoPlayIcon');
+      const label = document.getElementById('autoPlayLabel');
+      if (autoPlayEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Auto-Voice';
+        btn.className = "px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition flex items-center gap-1.5";
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Text-Only';
+        btn.className = "px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition flex items-center gap-1.5";
+      }
+    }
+
+    function stopActiveAudio() {
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+      }
+      if (activeAudioControls) {
+        activeAudioControls.playPauseBtn.textContent = '▶️ Play';
+      }
+      activeAudioEl = null;
+      activeAudioControls = null;
+      document.getElementById('speakingStatusBar').classList.add('hidden');
+      if (!isLoopProcessing && !(loopMediaRecorder && loopMediaRecorder.state === 'recording')) {
+        setVoiceState('idle');
+      }
+    }
+
+    function playBubbleAudio(audioEl, controls, fromStart = false) {
+      if (activeAudioEl && activeAudioEl !== audioEl) {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+        if (activeAudioControls) {
+          activeAudioControls.playPauseBtn.textContent = '▶️ Play';
+        }
+      }
+      if (fromStart) {
+        audioEl.currentTime = 0;
+      }
+      activeAudioEl = audioEl;
+      activeAudioControls = controls;
+      audioEl.play().catch(() => {
+        controls.playPauseBtn.textContent = '▶️ Play';
+      });
+    }
+
+    // ==========================================
+    // SUPPORTING FARMER PROMPTS & FORMATS
+    // ==========================================
+    async function loadFarmerPromptsAndFormats() {
+      try {
+        const res = await fetch('/api/prompts');
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const formatSelect = document.getElementById('loopFormat');
+        if (Array.isArray(data.response_formats) && data.response_formats.length) {
+          formatSelect.innerHTML = '';
+          data.response_formats.forEach(fmt => {
+            const opt = document.createElement('option');
+            opt.value = fmt.id;
+            opt.textContent = `Format: ${fmt.label}`;
+            if (fmt.id === data.default_response_format) opt.selected = true;
+            formatSelect.appendChild(opt);
+          });
+        }
+
+        const chipsContainer = document.getElementById('farmerPromptChips');
+        if (Array.isArray(data.supporting_prompts)) {
+          chipsContainer.innerHTML = '';
+          data.supporting_prompts.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = "text-xs font-malayalam bg-slate-900 hover:bg-emerald-500/20 border border-slate-700/80 hover:border-emerald-500/40 px-3 py-1.5 rounded-xl text-slate-200 transition text-left";
+            btn.title = item.prompt;
+            btn.textContent = `${item.label} (${item.hint})`;
+            btn.addEventListener('click', () => runSupportingPrompt(item));
+            chipsContainer.appendChild(btn);
+          });
+        }
+      } catch (err) {
+        console.warn("Could not load farmer prompts:", err);
+      }
+    }
+
+    async function runSupportingPrompt(item) {
+      if (isLoopProcessing) return;
+      if (item.recommended_format) {
+        const formatSelect = document.getElementById('loopFormat');
+        if ([...formatSelect.options].some(o => o.value === item.recommended_format)) {
+          formatSelect.value = item.recommended_format;
+        }
+      }
+      await sendTextChatText(item.prompt);
+    }
+
+    function hideWelcomeSuggestions() {
+      document.getElementById('welcomeSection').classList.add('hidden');
+    }
+
+    function showWelcomeSuggestions() {
+      document.getElementById('welcomeSection').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // CHAT TIMELINE & LOCAL HISTORY
+    // ==========================================
+    function showLoopError(message) {
+      const banner = document.getElementById('loopErrorBanner');
+      document.getElementById('loopErrorText').innerText = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideLoopError() {
+      document.getElementById('loopErrorBanner').classList.add('hidden');
+    }
+
+    function loadSavedConversations() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTurnToHistory(role, text, contextData = null) {
+      if (!text) return;
+      const sessions = loadSavedConversations();
+      let thread = sessions.find(s => s.sessionId === voiceSessionId);
+      if (!thread) {
+        thread = {
+          sessionId: voiceSessionId,
+          title: role === 'user' ? text.slice(0, 60) : 'Farming Conversation',
+          updatedAt: new Date().toISOString(),
+          messages: [],
+        };
+        sessions.unshift(thread);
+      }
+      thread.updatedAt = new Date().toISOString();
+      if (role === 'user' && thread.title === 'Farming Conversation') {
+        thread.title = text.slice(0, 60);
+      }
+      thread.messages.push({ role, text, contextData });
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(sessions.slice(0, 15)));
+    }
+
+    function restoreCurrentThreadIfAny() {
+      const sessions = loadSavedConversations();
+      const thread = sessions.find(s => s.sessionId === voiceSessionId);
+      if (!thread || !thread.messages.length) return;
+      renderThreadMessages(thread.messages);
+    }
+
+    function renderThreadMessages(messages) {
+      const timeline = document.getElementById('loopChatTimeline');
+      timeline.innerHTML = '';
+      if (!messages || !messages.length) {
+        showWelcomeSuggestions();
+        return;
+      }
+      hideWelcomeSuggestions();
+      messages.forEach(m => {
+        if (m.role === 'user') {
+          appendUserBubble(m.text, false);
+        } else {
+          appendAssistantBubble(m.text, null, null, null, m.contextData, false);
+        }
+      });
+    }
+
+    function openHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      const list = document.getElementById('historyList');
+      const sessions = loadSavedConversations();
+      list.innerHTML = '';
+
+      if (!sessions.length) {
+        const empty = document.createElement('p');
+        empty.className = "text-xs text-slate-400 italic text-center py-6";
+        empty.textContent = "No previous conversations saved yet.";
+        list.appendChild(empty);
+      } else {
+        sessions.forEach(sess => {
+          const card = document.createElement('div');
+          const isCurrent = sess.sessionId === voiceSessionId;
+          card.className = isCurrent
+            ? "p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3"
+            : "p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 flex items-center justify-between gap-3 cursor-pointer";
+
+          const left = document.createElement('div');
+          left.className = "min-w-0";
+          const title = document.createElement('p');
+          title.className = "text-xs font-semibold text-white truncate font-malayalam";
+          title.textContent = sess.title || 'Farming Conversation';
+          const meta = document.createElement('p');
+          meta.className = "text-[11px] text-slate-400";
+          meta.textContent = `${(sess.messages || []).length} messages` + (isCurrent ? ' • Active' : '');
+          left.appendChild(title);
+          left.appendChild(meta);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 shrink-0";
+          btn.textContent = isCurrent ? 'Current' : 'Open';
+          btn.onclick = () => {
+            stopActiveAudio();
+            voiceSessionId = sess.sessionId;
+            sessionStorage.setItem('malayalam_voice_session_id', voiceSessionId);
+            renderThreadMessages(sess.messages || []);
+            closeHistoryModal();
+          };
+
+          card.appendChild(left);
+          card.appendChild(btn);
+          list.appendChild(card);
+        });
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyModal').classList.add('hidden');
+    }
+
+    function appendUserBubble(text, recordHistory = true) {
+      hideWelcomeSuggestions();
+      if (recordHistory) saveTurnToHistory('user', text);
+
+      const timeline = document.getElementById('loopChatTimeline');
+      const row = document.createElement('div');
+      row.className = "flex items-start gap-2.5 justify-end";
+
+      const bubble = document.createElement('div');
+      bubble.className = "bg-emerald-600/25 border border-emerald-500/40 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] sm:max-w-[78%] text-right";
+
+      const label = document.createElement('span');
+      label.className = "text-[10px] text-emerald-400 block font-semibold mb-1";
+      label.textContent = "YOU (നിങ്ങൾ)";
+
+      const msg = document.createElement('p');
+      msg.className = "font-malayalam text-base sm:text-[17px] text-white whitespace-pre-wrap leading-relaxed";
+      msg.textContent = text;
+
+      bubble.appendChild(label);
+      bubble.appendChild(msg);
+
+      const avatar = document.createElement('div');
+      avatar.className = "w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-xs shrink-0 mt-0.5";
+      avatar.textContent = "👤";
+
+      row.appendChild(bubble);
+      row.appendChild(avatar);
+      timeline.appendChild(row);
+      row.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function appendAssistantBubble(text, audioBase64, audioFormat, ttsError, contextData, recordHistory = true) {
+      hideWelcomeSuggestions();
+      if (recordHistory) saveTurnToHistory('assistant', text, contextData);
+
+      const timeline = document.getElementById('loopChatTimeline');
+      const row = document.createElement('div');
+      row.className = "flex items-start gap-2.5";
+
+      const avatar = document.createElement('div');
+      avatar.className = "w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center text-xs shrink-0 mt-0.5";
+      avatar.textContent = "🌾";
+
+      const bubble = document.createElement('div');
+      bubble.className = "bg-slate-950/90 border border-slate-800 rounded-2xl rounded-tl-sm px-4 py-3.5 max-w-[88%] sm:max-w-[82%] space-y-3";
+
+      const label = document.createElement('span');
+      label.className = "text-[10px] text-teal-400 block font-semibold";
+      label.textContent = "VAYAL AI (വയൽ AI)";
+
+      const msg = document.createElement('p');
+      msg.className = "font-malayalam text-base sm:text-[17px] text-slate-100 whitespace-pre-wrap leading-relaxed";
+      msg.textContent = text;
+
+      bubble.appendChild(label);
+      bubble.appendChild(msg);
+
+      // Farmer-friendly Context Indicators (no internal RAG/chunk jargon)
+      const ctx = contextData || {};
+      const hasProfile = Boolean(ctx.profileUsed && ctx.profileSummary);
+      const kbList = Array.isArray(ctx.kbSources) ? ctx.kbSources : [];
+      const docList = Array.isArray(ctx.docSources) ? ctx.docSources : [];
+
+      if (hasProfile || kbList.length > 0 || docList.length > 0) {
+        const ctxBar = document.createElement('div');
+        ctxBar.className = "flex flex-wrap gap-1.5 pt-1";
+
+        if (hasProfile) {
+          const pill = document.createElement('span');
+          pill.className = "text-[10px] px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300";
+          pill.textContent = `👤 Farmer Profile Context: ${ctx.profileSummary}`;
+          ctxBar.appendChild(pill);
+        }
+
+        kbList.forEach(src => {
+          const pill = document.createElement('span');
+          pill.className = "text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-malayalam";
+          pill.textContent = `🌾 Kerala Farming Knowledge: ${src}`;
+          ctxBar.appendChild(pill);
+        });
+
+        docList.forEach(doc => {
+          const pill = document.createElement('span');
+          pill.className = "text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-200";
+          const sec = doc.page_or_section ? ` • ${doc.page_or_section}` : '';
+          pill.textContent = `📄 Agricultural Document: ${doc.title} (${doc.source}${sec})`;
+          ctxBar.appendChild(pill);
+        });
+
+        bubble.appendChild(ctxBar);
+      }
+
+      // Rich Audio Playback Controls (Play/Pause, Stop, Replay, Scrub Bar)
+      if (audioBase64) {
+        const format = audioFormat || "mp3";
+        const audioWrap = document.createElement('div');
+        audioWrap.className = "pt-2 border-t border-slate-800/80 space-y-2";
+
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.className = "w-full h-8";
+        audio.src = `data:audio/${format};base64,${audioBase64}`;
+
+        const controlsRow = document.createElement('div');
+        controlsRow.className = "flex flex-wrap items-center gap-2";
+
+        const playPauseBtn = document.createElement('button');
+        playPauseBtn.type = 'button';
+        playPauseBtn.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium transition";
+        playPauseBtn.textContent = "▶️ Play";
+
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-medium transition";
+        stopBtn.textContent = "⏹️ Stop";
+
+        const replayBtn = document.createElement('button');
+        replayBtn.type = 'button';
+        replayBtn.className = "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-medium transition";
+        replayBtn.textContent = "🔁 Replay";
+
+        const controlsRef = { playPauseBtn };
+
+        playPauseBtn.onclick = () => {
+          if (audio.paused) {
+            playBubbleAudio(audio, controlsRef, false);
+          } else {
+            audio.pause();
+          }
+        };
+
+        stopBtn.onclick = () => {
+          audio.pause();
+          audio.currentTime = 0;
+          if (activeAudioEl === audio) {
+            stopActiveAudio();
+          } else {
+            playPauseBtn.textContent = "▶️ Play";
+          }
+        };
+
+        replayBtn.onclick = () => {
+          playBubbleAudio(audio, controlsRef, true);
+        };
+
+        audio.addEventListener('play', () => {
+          if (activeAudioEl && activeAudioEl !== audio) {
+            activeAudioEl.pause();
+            activeAudioEl.currentTime = 0;
+            if (activeAudioControls) {
+              activeAudioControls.playPauseBtn.textContent = "▶️ Play";
+            }
+          }
+          activeAudioEl = audio;
+          activeAudioControls = controlsRef;
+          playPauseBtn.textContent = "⏸️ Pause";
+          document.getElementById('speakingStatusBar').classList.remove('hidden');
+          setVoiceState('speaking');
+        });
+
+        audio.addEventListener('pause', () => {
+          playPauseBtn.textContent = "▶️ Play";
+          if (activeAudioEl === audio) {
+            document.getElementById('speakingStatusBar').classList.add('hidden');
+            if (!isLoopProcessing && !(loopMediaRecorder && loopMediaRecorder.state === 'recording')) {
+              setVoiceState('idle');
+            }
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          playPauseBtn.textContent = "▶️ Play";
+          if (activeAudioEl === audio) {
+            activeAudioEl = null;
+            activeAudioControls = null;
+            document.getElementById('speakingStatusBar').classList.add('hidden');
+            if (!isLoopProcessing && !(loopMediaRecorder && loopMediaRecorder.state === 'recording')) {
+              setVoiceState('idle');
+            }
+          }
+        });
+
+        controlsRow.appendChild(playPauseBtn);
+        controlsRow.appendChild(stopBtn);
+        controlsRow.appendChild(replayBtn);
+        audioWrap.appendChild(controlsRow);
+        audioWrap.appendChild(audio);
+        bubble.appendChild(audioWrap);
+
+        if (autoPlayEnabled && recordHistory) {
+          playBubbleAudio(audio, controlsRef, true);
+        }
+      } else if (ttsError) {
+        const warn = document.createElement('p');
+        warn.className = "text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5";
+        warn.textContent = `Voice playback unavailable: ${ttsError}`;
+        bubble.appendChild(warn);
+      }
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      timeline.appendChild(row);
+      row.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    async function resetVoiceSession() {
+      hideLoopError();
+      stopActiveAudio();
+      try {
+        await fetch(`/api/chat/${encodeURIComponent(voiceSessionId)}`, { method: 'DELETE' });
+      } catch (err) {
+        console.warn("Session reset note:", err);
+      }
+      sessionStorage.removeItem('malayalam_voice_session_id');
+      voiceSessionId = generateSessionId();
+      sessionStorage.setItem('malayalam_voice_session_id', voiceSessionId);
+      document.getElementById('loopChatTimeline').innerHTML = "";
+      showWelcomeSuggestions();
+      setVoiceState('idle', "New Vayal AI conversation started. Tap the mic to speak!");
+    }
+
+    // ==========================================
+    // VOICE LOOP RECORDING & SUBMISSION
+    // ==========================================
+    async function toggleVoiceLoop() {
+      if (isLoopProcessing) return;
+      if (loopMediaRecorder && loopMediaRecorder.state === "recording") {
+        stopVoiceLoop();
+      } else {
+        await startVoiceLoop();
+      }
+    }
+
+    async function startVoiceLoop() {
+      hideLoopError();
+      stopActiveAudio();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        loopAudioChunks = [];
+        const preferredType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? 'audio/webm;codecs=opus'
+          : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+
+        loopMediaRecorder = preferredType
+          ? new MediaRecorder(stream, { mimeType: preferredType })
+          : new MediaRecorder(stream);
+
+        loopMediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) loopAudioChunks.push(e.data);
+        };
+
+        loopMediaRecorder.onstop = async () => {
+          const mime = loopMediaRecorder.mimeType || 'audio/webm';
+          const blob = new Blob(loopAudioChunks, { type: mime });
+          stream.getTracks().forEach(t => t.stop());
+          await processVoiceLoopDialogue(blob);
+        };
+
+        loopMediaRecorder.start();
+        setVoiceState('listening');
+
+        loopSeconds = 0;
+        document.getElementById('loopTimer').innerText = "00:00";
+        loopInterval = setInterval(() => {
+          loopSeconds++;
+          const mins = String(Math.floor(loopSeconds / 60)).padStart(2, '0');
+          const secs = String(loopSeconds % 60).padStart(2, '0');
+          document.getElementById('loopTimer').innerText = `${mins}:${secs}`;
+        }, 1000);
+      } catch (err) {
+        setVoiceState('error', "Microphone permission error");
+        showLoopError("Microphone recording failed: " + err.message);
+      }
+    }
+
+    function stopVoiceLoop() {
+      if (loopMediaRecorder && loopMediaRecorder.state === "recording") {
+        loopMediaRecorder.stop();
+        clearInterval(loopInterval);
+        setLoopProcessing(true, 'processing_speech');
+      }
+    }
+
+    function handleAssistantResponse(data, httpOk) {
+      if (data.session_id) {
+        voiceSessionId = data.session_id;
+        sessionStorage.setItem('malayalam_voice_session_id', voiceSessionId);
+      }
+
+      if (data.user_text) {
+        appendUserBubble(data.user_text);
+      }
+
+      if (!httpOk) {
+        throw new Error(data.detail || "Voice assistant request failed.");
+      }
+
+      if (data.assistant_text) {
+        appendAssistantBubble(
+          data.assistant_text,
+          autoPlayEnabled ? data.audio_base64 : null,
+          data.audio_format,
+          data.tts_error,
+          {
+            profileUsed: data.profile_context_used,
+            profileSummary: data.profile_summary,
+            kbSources: data.kb_sources,
+            docSources: data.document_sources,
+          }
+        );
+      }
+
+      if (data.tts_error) {
+        showLoopError(data.tts_error);
+      }
+    }
+
+    async function processVoiceLoopDialogue(blob) {
+      try {
+        const speaker = document.getElementById('loopSpeaker').value;
+        const responseFormat = document.getElementById('loopFormat').value;
+        const formData = new FormData();
+        formData.append("file", blob, "voice_loop.webm");
+        formData.append("session_id", voiceSessionId);
+        if (activeFarmerId) formData.append("farmer_id", activeFarmerId);
+        formData.append("speaker", speaker);
+        formData.append("response_format", responseFormat);
+
+        const res = await fetch('/api/voice', { method: 'POST', body: formData });
+        const data = await res.json();
+        clearProcessingTimers();
+        handleAssistantResponse(data, res.ok);
+        if (!activeAudioEl) {
+          setVoiceState('idle', "Ready! Tap the mic to ask a follow-up");
+        }
+      } catch (err) {
+        clearProcessingTimers();
+        setVoiceState('error', "Could not process voice request");
+        showLoopError(err.message || "Voice request failed.");
+      } finally {
+        setLoopProcessing(false);
+      }
+    }
+
+    async function sendTextChatMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('loopTextInput');
+      const message = input.value.trim();
+      await sendTextChatText(message);
+    }
+
+    async function sendTextChatText(message) {
+      if (isLoopProcessing || !message) return;
+
+      hideLoopError();
+      stopActiveAudio();
+      document.getElementById('loopTextInput').value = "";
+      setLoopProcessing(true, 'understanding');
+
+      try {
+        const speaker = document.getElementById('loopSpeaker').value;
+        const responseFormat = document.getElementById('loopFormat').value;
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: message,
+            session_id: voiceSessionId,
+            farmer_id: activeFarmerId || null,
+            speaker: speaker,
+            response_format: responseFormat,
+            generate_audio: autoPlayEnabled
+          })
+        });
+        const data = await res.json();
+        clearProcessingTimers();
+        handleAssistantResponse(data, res.ok);
+        if (!activeAudioEl) {
+          setVoiceState('idle');
+        }
+      } catch (err) {
+        clearProcessingTimers();
+        setVoiceState('error', "Could not send message");
+        showLoopError(err.message || "Chat request failed.");
+      } finally {
+        setLoopProcessing(false);
+      }
+    }
+
+    // ==========================================
+    // FARMER PROFILE MANAGEMENT
+    // ==========================================
+    function openProfileModal() {
+      document.getElementById('profileModal').classList.remove('hidden');
+      loadProfiles();
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function showProfileMessage(msg, isError = false) {
+      const el = document.getElementById('profileFeedback');
+      el.textContent = msg;
+      el.className = isError
+        ? "text-xs rounded-xl px-3 py-2 border bg-red-500/10 border-red-500/30 text-red-200"
+        : "text-xs rounded-xl px-3 py-2 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200";
+      el.classList.remove('hidden');
+    }
+
+    function updateHeaderProfileIndicator() {
+      const btn = document.getElementById('headerProfileBtn');
+      const label = document.getElementById('headerProfileLabel');
+      if (activeFarmerProfile) {
+        const loc = activeFarmerProfile.district ? ` (${activeFarmerProfile.district})` : '';
+        label.textContent = `${activeFarmerProfile.name}${loc}`;
+        btn.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition";
+      } else {
+        label.textContent = "Farmer Profile";
+        btn.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition";
+      }
+    }
+
+    async function loadProfiles() {
+      try {
+        const res = await fetch('/api/profiles');
+        if (!res.ok) return;
+        const data = await res.json();
+        cachedProfiles = data.profiles || [];
+
+        const select = document.getElementById('profileSelect');
+        select.innerHTML = '<option value="">-- No Active Profile (General Mode) --</option>';
+        cachedProfiles.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.district ? `${p.name} (${p.district})` : p.name;
+          select.appendChild(opt);
+        });
+
+        if (activeFarmerId && cachedProfiles.some(p => p.id === activeFarmerId)) {
+          select.value = activeFarmerId;
+          await selectFarmerProfile(activeFarmerId, false);
+        } else {
+          activeFarmerId = '';
+          activeFarmerProfile = null;
+          localStorage.removeItem('active_farmer_id');
+          renderActiveProfileForm(null);
+          updateHeaderProfileIndicator();
+        }
+      } catch (err) {
+        console.warn("Failed to load profiles:", err);
+      }
+    }
+
+    async function selectFarmerProfile(farmerId, reload = true) {
+      activeFarmerId = farmerId || '';
+      if (activeFarmerId) {
+        localStorage.setItem('active_farmer_id', activeFarmerId);
+      } else {
+        localStorage.removeItem('active_farmer_id');
+      }
+
+      if (!activeFarmerId) {
+        activeFarmerProfile = null;
+        renderActiveProfileForm(null);
+        updateHeaderProfileIndicator();
+        return;
+      }
+
+      if (!reload) {
+        activeFarmerProfile = cachedProfiles.find(p => p.id === activeFarmerId) || null;
+        renderActiveProfileForm(activeFarmerProfile);
+        updateHeaderProfileIndicator();
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/profiles/${encodeURIComponent(activeFarmerId)}`);
+        if (!res.ok) throw new Error("Profile not found");
+        const data = await res.json();
+        activeFarmerProfile = data.profile;
+        renderActiveProfileForm(activeFarmerProfile);
+        updateHeaderProfileIndicator();
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    function startNewFarmerForm() {
+      document.getElementById('profileSelect').value = '';
+      activeFarmerId = '';
+      activeFarmerProfile = null;
+      localStorage.removeItem('active_farmer_id');
+      renderActiveProfileForm(null);
+      updateHeaderProfileIndicator();
+      document.getElementById('fName').focus();
+    }
+
+    function renderActiveProfileForm(profile) {
+      document.getElementById('fName').value = profile ? (profile.name || '') : '';
+      document.getElementById('fDistrict').value = profile ? (profile.district || '') : '';
+      document.getElementById('fPanchayat').value = profile ? (profile.panchayat || '') : '';
+      document.getElementById('fVillage').value = profile ? (profile.village || '') : '';
+      document.getElementById('fContact').value = profile ? (profile.contact_number || '') : '';
+      document.getElementById('fLanguage').value = profile ? (profile.preferred_language || 'ml') : 'ml';
+
+      document.getElementById('btnDeleteProfile').classList.toggle('hidden', !profile);
+      document.getElementById('farmsSection').classList.toggle('hidden', !profile);
+      renderFarmsList(profile ? (profile.farms || []) : []);
+    }
+
+    async function saveFarmerInfo(event) {
+      event.preventDefault();
+      const payload = {
+        name: document.getElementById('fName').value.trim(),
+        district: document.getElementById('fDistrict').value.trim() || null,
+        panchayat: document.getElementById('fPanchayat').value.trim() || null,
+        village: document.getElementById('fVillage').value.trim() || null,
+        contact_number: document.getElementById('fContact').value.trim() || null,
+        preferred_language: document.getElementById('fLanguage').value,
+      };
+      if (!payload.name) return;
+
+      try {
+        const isUpdate = Boolean(activeFarmerId);
+        const url = isUpdate ? `/api/profiles/${encodeURIComponent(activeFarmerId)}` : '/api/profiles';
+        const res = await fetch(url, {
+          method: isUpdate ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed saving farmer profile.");
+
+        activeFarmerId = data.profile.id;
+        activeFarmerProfile = data.profile;
+        localStorage.setItem('active_farmer_id', activeFarmerId);
+        await loadProfiles();
+        showProfileMessage(isUpdate ? "Farmer profile updated." : "Farmer profile created!");
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    async function deleteCurrentFarmer() {
+      if (!activeFarmerId) return;
+      try {
+        const res = await fetch(`/api/profiles/${encodeURIComponent(activeFarmerId)}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error("Failed deleting profile.");
+        activeFarmerId = '';
+        activeFarmerProfile = null;
+        localStorage.removeItem('active_farmer_id');
+        await loadProfiles();
+        updateHeaderProfileIndicator();
+        showProfileMessage("Profile deleted.");
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    function toggleAddFarmForm() {
+      cancelFarmForm();
+      document.getElementById('farmForm').classList.remove('hidden');
+    }
+
+    function cancelFarmForm() {
+      document.getElementById('editFarmId').value = '';
+      document.getElementById('farmName').value = '';
+      document.getElementById('farmArea').value = '';
+      document.getElementById('farmUnit').value = 'acre';
+      document.getElementById('farmSoil').value = '';
+      document.getElementById('farmPh').value = '';
+      document.getElementById('farmMethod').value = 'mixed';
+      document.getElementById('farmIrrigation').value = '';
+      document.getElementById('farmWater').value = '';
+      document.getElementById('farmForm').classList.add('hidden');
+    }
+
+    function editFarmForm(farm) {
+      document.getElementById('editFarmId').value = farm.id;
+      document.getElementById('farmName').value = farm.farm_name || '';
+      document.getElementById('farmArea').value = farm.total_land_area ?? '';
+      document.getElementById('farmUnit').value = farm.land_area_unit || 'acre';
+      document.getElementById('farmSoil').value = farm.soil_type || '';
+      document.getElementById('farmPh').value = farm.soil_ph ?? '';
+      document.getElementById('farmMethod').value = farm.farming_method || 'mixed';
+      document.getElementById('farmIrrigation').value = farm.irrigation_availability || '';
+      document.getElementById('farmWater').value = farm.water_source || '';
+      document.getElementById('farmForm').classList.remove('hidden');
+    }
+
+    async function saveFarm(event) {
+      event.preventDefault();
+      if (!activeFarmerId) return;
+      const editId = document.getElementById('editFarmId').value;
+      const areaVal = document.getElementById('farmArea').value;
+      const phVal = document.getElementById('farmPh').value;
+
+      const payload = {
+        farm_name: document.getElementById('farmName').value.trim() || null,
+        total_land_area: areaVal !== '' ? parseFloat(areaVal) : null,
+        land_area_unit: document.getElementById('farmUnit').value,
+        soil_type: document.getElementById('farmSoil').value.trim() || null,
+        soil_ph: phVal !== '' ? parseFloat(phVal) : null,
+        farming_method: document.getElementById('farmMethod').value,
+        irrigation_availability: document.getElementById('farmIrrigation').value.trim() || null,
+        water_source: document.getElementById('farmWater').value.trim() || null,
+      };
+
+      try {
+        const url = editId
+          ? `/api/farms/${encodeURIComponent(editId)}`
+          : `/api/profiles/${encodeURIComponent(activeFarmerId)}/farms`;
+        const res = await fetch(url, {
+          method: editId ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed saving farm.");
+        cancelFarmForm();
+        await selectFarmerProfile(activeFarmerId, true);
+        showProfileMessage("Farm saved.");
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    async function removeFarm(farmId) {
+      try {
+        const res = await fetch(`/api/farms/${encodeURIComponent(farmId)}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error("Failed removing farm.");
+        await selectFarmerProfile(activeFarmerId, true);
+        showProfileMessage("Farm removed.");
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    function renderFarmsList(farms) {
+      const container = document.getElementById('farmsList');
+      container.innerHTML = '';
+      if (!farms.length) {
+        const empty = document.createElement('p');
+        empty.className = "text-xs text-slate-500 italic";
+        empty.textContent = "No farms added yet. Click '+ Add Farm' above.";
+        container.appendChild(empty);
+        return;
+      }
+
+      farms.forEach((farm, idx) => {
+        const card = document.createElement('div');
+        card.className = "bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3";
+
+        const header = document.createElement('div');
+        header.className = "flex flex-wrap items-center justify-between gap-2";
+
+        const title = document.createElement('div');
+        title.className = "text-xs font-semibold text-white";
+        const areaStr = farm.total_land_area != null ? `${farm.total_land_area} ${farm.land_area_unit}` : 'Area N/A';
+        title.textContent = `${farm.farm_name || `Farm ${idx + 1}`} • ${areaStr} • ${farm.farming_method}`;
+
+        const actions = document.createElement('div');
+        actions.className = "flex gap-2";
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = "text-[11px] text-sky-300 hover:text-white";
+        editBtn.textContent = "Edit";
+        editBtn.onclick = () => editFarmForm(farm);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = "text-[11px] text-red-400 hover:text-red-200";
+        delBtn.textContent = "Remove";
+        delBtn.onclick = () => removeFarm(farm.id);
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        header.appendChild(title);
+        header.appendChild(actions);
+
+        const meta = document.createElement('p');
+        meta.className = "text-[11px] text-slate-400";
+        meta.textContent = `Soil: ${farm.soil_type || 'N/A'} | pH: ${farm.soil_ph ?? 'N/A'} | Irrigation: ${farm.irrigation_availability || 'N/A'} | Water: ${farm.water_source || 'N/A'}`;
+
+        const cropsBox = document.createElement('div');
+        cropsBox.className = "pt-2 border-t border-slate-800/80 space-y-2";
+
+        const cropHeader = document.createElement('div');
+        cropHeader.className = "flex items-center justify-between";
+        const cTitle = document.createElement('span');
+        cTitle.className = "text-[11px] font-semibold text-emerald-400";
+        cTitle.textContent = `Crops (${(farm.crops || []).length})`;
+        cropHeader.appendChild(cTitle);
+        cropsBox.appendChild(cropHeader);
+
+        (farm.crops || []).forEach(crop => {
+          const cRow = document.createElement('div');
+          cRow.className = "flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px]";
+          const cText = document.createElement('span');
+          cText.className = "text-slate-200";
+          const details = [crop.crop_variety, crop.cultivation_area, crop.current_growth_stage].filter(Boolean).join(' • ');
+          cText.textContent = details ? `${crop.crop_name} (${details})` : crop.crop_name;
+
+          const cDel = document.createElement('button');
+          cDel.type = 'button';
+          cDel.className = "text-red-400 hover:text-red-200 shrink-0";
+          cDel.textContent = "✕";
+          cDel.onclick = () => removeCrop(crop.id);
+
+          cRow.appendChild(cText);
+          cRow.appendChild(cDel);
+          cropsBox.appendChild(cRow);
+        });
+
+        const cForm = document.createElement('form');
+        cForm.className = "grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1";
+        cForm.onsubmit = (e) => addCropToFarm(e, farm.id, cForm);
+
+        const cName = document.createElement('input');
+        cName.name = "crop_name";
+        cName.required = true;
+        cName.placeholder = "Crop name *";
+        cName.className = "bg-slate-900 border border-slate-800 rounded px-2 py-1 text-[11px] text-white";
+
+        const cVar = document.createElement('input');
+        cVar.name = "crop_variety";
+        cVar.placeholder = "Variety (opt)";
+        cVar.className = "bg-slate-900 border border-slate-800 rounded px-2 py-1 text-[11px] text-white";
+
+        const cStage = document.createElement('input');
+        cStage.name = "current_growth_stage";
+        cStage.placeholder = "Stage (e.g., Fruiting)";
+        cStage.className = "bg-slate-900 border border-slate-800 rounded px-2 py-1 text-[11px] text-white";
+
+        const cBtn = document.createElement('button');
+        cBtn.type = "submit";
+        cBtn.className = "bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 rounded px-2 py-1 text-[11px] font-semibold";
+        cBtn.textContent = "+ Add Crop";
+
+        cForm.appendChild(cName);
+        cForm.appendChild(cVar);
+        cForm.appendChild(cStage);
+        cForm.appendChild(cBtn);
+        cropsBox.appendChild(cForm);
+
+        card.appendChild(header);
+        card.appendChild(meta);
+        card.appendChild(cropsBox);
+        container.appendChild(card);
+      });
+    }
+
+    async function addCropToFarm(event, farmId, form) {
+      event.preventDefault();
+      const payload = {
+        crop_name: form.crop_name.value.trim(),
+        crop_variety: form.crop_variety.value.trim() || null,
+        current_growth_stage: form.current_growth_stage.value.trim() || null,
+      };
+      if (!payload.crop_name) return;
+      try {
+        const res = await fetch(`/api/farms/${encodeURIComponent(farmId)}/crops`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed adding crop.");
+        await selectFarmerProfile(activeFarmerId, true);
+        showProfileMessage("Crop added.");
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    async function removeCrop(cropId) {
+      try {
+        const res = await fetch(`/api/crops/${encodeURIComponent(cropId)}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error("Failed removing crop.");
+        await selectFarmerProfile(activeFarmerId, true);
+      } catch (err) {
+        showProfileMessage(err.message, true);
+      }
+    }
+
+    // ==========================================
+    // LOCAL AGRICULTURAL DOCUMENT REPOSITORY UI
+    // ==========================================
+    function openDocsModal() {
+      document.getElementById('docsModal').classList.remove('hidden');
+      refreshDocsList();
+    }
+
+    function closeDocsModal() {
+      document.getElementById('docsModal').classList.add('hidden');
+    }
+
+    function showDocsMessage(msg, isError = false) {
+      const el = document.getElementById('docsFeedback');
+      el.textContent = msg;
+      el.className = isError
+        ? "text-xs rounded-xl px-3 py-2 border bg-red-500/10 border-red-500/30 text-red-200"
+        : "text-xs rounded-xl px-3 py-2 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200";
+      el.classList.remove('hidden');
+    }
+
+    async function refreshDocsList() {
+      try {
+        const res = await fetch('/api/documents');
+        if (!res.ok) return;
+        const data = await res.json();
+        const docs = data.documents || [];
+        document.getElementById('docsCountLabel').textContent = String(docs.length);
+        document.getElementById('headerDocsLabel').textContent = docs.length ? `Docs (${docs.length})` : 'Docs';
+
+        const list = document.getElementById('docsList');
+        list.innerHTML = '';
+        if (!docs.length) {
+          const empty = document.createElement('p');
+          empty.className = "text-xs text-slate-500 italic";
+          empty.textContent = "No documents indexed yet. Upload a PDF/TXT/DOCX/CSV/XLSX above.";
+          list.appendChild(empty);
+          return;
+        }
+
+        docs.forEach(doc => {
+          const item = document.createElement('div');
+          item.className = "bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-start justify-between gap-3 text-xs";
+
+          const info = document.createElement('div');
+          info.className = "space-y-1";
+          const title = document.createElement('div');
+          title.className = "font-semibold text-white";
+          title.textContent = `${doc.title} (${doc.filename})`;
+
+          const meta = document.createElement('div');
+          meta.className = "text-[11px] text-slate-400";
+          const crops = (doc.crops || []).join(', ') || 'general';
+          meta.textContent = `${doc.category} | Crops: ${crops} | Source: ${doc.source} | Verified: ${doc.last_verified || 'N/A'}`;
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = "text-[11px] text-red-400 hover:text-red-200 shrink-0";
+          delBtn.textContent = "Remove";
+          delBtn.onclick = () => deleteAdminDoc(doc.id);
+
+          item.appendChild(info);
+          item.appendChild(delBtn);
+          list.appendChild(item);
+        });
+      } catch (err) {
+        console.warn("Could not refresh docs:", err);
+      }
+    }
+
+    async function uploadAdminDocument(event) {
+      event.preventDefault();
+      const fileInput = document.getElementById('docFile');
+      if (!fileInput.files.length) return;
+
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      formData.append('category', document.getElementById('docCategory').value);
+      formData.append('title', document.getElementById('docTitle').value.trim());
+      formData.append('source', document.getElementById('docSource').value.trim() || 'Manual Repository');
+      formData.append('crops', document.getElementById('docCrops').value.trim());
+      formData.append('topics', document.getElementById('docTopics').value.trim());
+
+      try {
+        const res = await fetch('/api/admin/documents/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Upload failed.");
+        fileInput.value = '';
+        document.getElementById('docTitle').value = '';
+        document.getElementById('docCrops').value = '';
+        document.getElementById('docTopics').value = '';
+        await refreshDocsList();
+        showDocsMessage(`Indexed '${data.document.title}' successfully.`);
+      } catch (err) {
+        showDocsMessage(err.message, true);
+      }
+    }
+
+    async function syncRepositoryDocs() {
+      try {
+        const res = await fetch('/api/admin/documents/sync', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Sync failed.");
+        await refreshDocsList();
+        showDocsMessage(`Synced repository: ${data.total_indexed} indexed (${data.added.length} added, ${data.removed.length} removed).`);
+      } catch (err) {
+        showDocsMessage(err.message, true);
+      }
+    }
+
+    async function deleteAdminDoc(docId) {
+      try {
+        const res = await fetch(`/api/admin/documents/${encodeURIComponent(docId)}?delete_file=true`, { method: 'DELETE' });
+        if (!res.ok) throw new Error("Failed removing document.");
+        await refreshDocsList();
+        showDocsMessage("Document removed from repository and index.");
+      } catch (err) {
+        showDocsMessage(err.message, true);
+      }
+    }
+  </script>
+</body>
+
+</html>
